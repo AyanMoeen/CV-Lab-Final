@@ -1,0 +1,973 @@
+<title>CV Lab Final Notes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: single reading column (max 900px) under a sticky lab-tab bar; concept cards stack; finder table on top. */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#17202b; --muted:#5b6675; --line:#dde2e8;
+  --accent:#1d5fd1; --accent-soft:#e6eefc;
+  --ok:#17784a; --ok-soft:#e5f4ec; --warn:#a15c00; --warn-soft:#fdf1df;
+  --code-bg:#f0f2f5; --code-fg:#1d2733; --cm:#6b7686; --str:#9a3b12; --kw:#1d5fd1;
+  --b:#2f6fe0; --g:#1f9a55; --r:#d6402f;
+  --f-display:"Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1318; --surface:#161c23; --fg:#e4e9ef; --muted:#97a3b3; --line:#28313c;
+  --accent:#7aa7ff; --accent-soft:#1a2740;
+  --ok:#5fd19a; --ok-soft:#12291f; --warn:#f0b35a; --warn-soft:#2c2112;
+  --code-bg:#0b0f14; --code-fg:#d8e0ea; --cm:#7d8a9b; --str:#f0a27a; --kw:#8fb4ff;
+  --b:#6b9bff; --g:#55c98a; --r:#ff7a6b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1318; --surface:#161c23; --fg:#e4e9ef; --muted:#97a3b3; --line:#28313c;
+  --accent:#7aa7ff; --accent-soft:#1a2740;
+  --ok:#5fd19a; --ok-soft:#12291f; --warn:#f0b35a; --warn-soft:#2c2112;
+  --code-bg:#0b0f14; --code-fg:#d8e0ea; --cm:#7d8a9b; --str:#f0a27a; --kw:#8fb4ff;
+  --b:#6b9bff; --g:#55c98a; --r:#ff7a6b; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--f-body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{padding-block:28px 18px}
+.channels{display:flex;gap:4px;margin-bottom:14px}
+.channels span{height:6px;width:34px;border-radius:3px}
+h1{font:700 clamp(26px,5vw,36px)/1.15 var(--f-display);margin:0 0 8px;text-wrap:balance}
+.sub{color:var(--muted);max-width:65ch;margin:0}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:18px}
+.howto div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13.5px;min-width:0}
+.howto b{display:block;font-family:var(--f-display);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:8px;align-items:center;padding-block:8px;flex-wrap:wrap}
+nav.tabs a{font:500 13px var(--f-mono);color:var(--fg);text-decoration:none;padding:4px 9px;border-radius:6px;border:1px solid var(--line)}
+nav.tabs a:hover,nav.tabs a:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+#q{margin-left:auto;flex:1 1 180px;max-width:280px;font:14px var(--f-body);padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+#q:focus{outline:2px solid var(--accent);outline-offset:1px}
+section.lab{padding-block:34px 8px;scroll-margin-top:60px}
+.lab-head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;border-bottom:2px solid var(--fg);padding-bottom:8px;margin-bottom:6px}
+.lab-head .no{font:700 14px var(--f-mono);color:var(--accent)}
+h2{font:700 24px/1.2 var(--f-display);margin:0;text-wrap:balance}
+.focus{color:var(--muted);font-size:14px;margin:8px 0 16px;max-width:70ch}
+article.c{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0;scroll-margin-top:60px;min-width:0}
+article.c h3{font:600 17px/1.3 var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+article.c h3 .n{font:500 12px var(--f-mono);color:var(--accent);background:var(--accent-soft);padding:2px 7px;border-radius:4px}
+article.c h3 .nb{margin-left:auto;font:400 12px var(--f-mono);color:var(--muted)}
+article.c p{margin:6px 0;max-width:72ch}
+.use{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+@media (max-width:560px){.use{grid-template-columns:1fr}}
+.use div{border-radius:6px;padding:7px 10px;font-size:13.5px;min-width:0}
+.use .y{background:var(--ok-soft)} .use .y b{color:var(--ok)}
+.use .x{background:var(--warn-soft)} .use .x b{color:var(--warn)}
+.use b{font:600 11.5px var(--f-display);letter-spacing:.06em;text-transform:uppercase;display:block}
+.codebox{position:relative;margin:10px 0}
+pre{background:var(--code-bg);color:var(--code-fg);font:12.8px/1.55 var(--f-mono);padding:12px 14px;border-radius:7px;overflow-x:auto;margin:0;border:1px solid var(--line)}
+code{font-family:var(--f-mono);font-size:.92em;background:var(--code-bg);padding:1px 4px;border-radius:3px}
+pre code{background:none;padding:0;font-size:inherit}
+.tok-c{color:var(--cm);font-style:italic} .tok-s{color:var(--str)} .tok-k{color:var(--kw);font-weight:500}
+.copy{position:absolute;top:6px;right:6px;font:500 11px var(--f-mono);padding:3px 8px;border-radius:4px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.copy:hover,.copy:focus-visible{color:var(--accent);border-color:var(--accent);outline:none}
+.tbl{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:6px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px var(--f-display);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+td code{white-space:nowrap}
+.ex,.trap{font-size:13.5px;padding:7px 10px;border-radius:6px;margin:8px 0}
+.ex{border-left:3px solid var(--accent);background:var(--accent-soft)}
+.trap{border-left:3px solid var(--warn);background:var(--warn-soft)}
+.ex b,.trap b{font-family:var(--f-display)}
+details.viva{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:10px 16px;margin:14px 0}
+details.viva summary{cursor:pointer;font:600 14px var(--f-display)}
+details.viva dl{margin:10px 0 4px}
+details.viva dt{font-weight:600;margin-top:8px}
+details.viva dd{margin:2px 0 0 0;color:var(--muted)}
+#finder td:first-child{width:46%}
+#finder a{color:var(--accent);text-decoration:none;font-family:var(--f-mono);font-size:12.5px}
+.hidden-by-search{display:none!important}
+.empty{color:var(--muted);font-style:italic;display:none}
+footer{color:var(--muted);font-size:13px;padding-block:30px 50px;text-align:center}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="channels" aria-hidden="true"><span style="background:var(--b)"></span><span style="background:var(--g)"></span><span style="background:var(--r)"></span></div>
+  <h1>CV Lab Final Notes</h1>
+  <p class="sub">Every concept from Labs 01–09, from the exam's point of view: what it is, when to pick it, the exact call, and the trap that loses marks. Each card number (like <code>5.3</code>) matches a cell in <code>CV_Lab_Final_Code.ipynb</code>.</p>
+  <div class="howto">
+    <div><b>1 · Read</b>Underline the keywords in the scenario: "uneven light", "touching", "tilted", "live".</div>
+    <div><b>2 · Find</b>Type a keyword in the search box, or use the scenario finder below.</div>
+    <div><b>3 · Copy</b>Open the notebook, run cell 0, copy the cell with the same number.</div>
+    <div><b>4 · Justify</b>Show input and output side by side, print the parameters, write 2–3 lines on why.</div>
+  </div>
+</div></header>
+
+<nav class="tabs" aria-label="Labs"><div class="wrap">
+  <a href="#finder-sec">Finder</a><a href="#lab1">01</a><a href="#lab2">02</a><a href="#lab3">03</a><a href="#lab4">04</a><a href="#lab5">05</a><a href="#lab6">06</a><a href="#lab7">07</a><a href="#lab8">08</a><a href="#lab9">09</a><a href="#traps">Traps</a>
+  <input id="q" type="search" placeholder="Search: otsu, homography, yolo…" aria-label="Search concepts">
+</div></nav>
+
+<main class="wrap">
+
+<section class="lab" id="finder-sec">
+  <div class="lab-head"><h2>Scenario finder</h2></div>
+  <p class="focus">The exam gives a new scenario. Match its wording to a technique here, then jump to the card.</p>
+  <div class="tbl"><table id="finder"><thead><tr><th>If the question says…</th><th>Use</th><th>Card</th></tr></thead><tbody>
+<tr><td>resize, crop, half size, region of interest</td><td><code>cv2.resize</code>, slicing</td><td><a href="#c1-2">1.2</a></td></tr>
+<tr><td>smooth, blur, reduce noise</td><td>Gaussian blur</td><td><a href="#c1-3">1.3</a></td></tr>
+<tr><td>draw boxes, labels, caption, canvas</td><td>drawing functions</td><td><a href="#c1-4">1.4</a></td></tr>
+<tr><td>rotate without cutting corners</td><td>rotation + bigger canvas</td><td><a href="#c1-5">1.5</a></td></tr>
+<tr><td>overlay, transparent, combine two images, cut a shape</td><td><code>addWeighted</code>, bitwise masks</td><td><a href="#c1-6">1.6</a></td></tr>
+<tr><td>low contrast, dull, dark X-ray, narrow histogram</td><td>histogram equalization</td><td><a href="#c2-2">2.2</a></td></tr>
+<tr><td>false colour, heat map, highlight subtle differences</td><td>colour map</td><td><a href="#c2-3">2.3</a></td></tr>
+<tr><td>colour cast, tint, image looks blue or yellow</td><td>gray-world balance</td><td><a href="#c2-4">2.4</a></td></tr>
+<tr><td>reveal detail in dark areas</td><td>log transform, gamma &lt; 1</td><td><a href="#c2-6">2.6</a></td></tr>
+<tr><td>bright areas blown out, suppress highlights</td><td>gamma &gt; 1</td><td><a href="#c2-6">2.6</a></td></tr>
+<tr><td>fuse CT and MRI, weight one image more</td><td>weighted fusion</td><td><a href="#c2-7">2.7</a></td></tr>
+<tr><td>video, every frame, webcam, save output video</td><td>VideoCapture loop + VideoWriter</td><td><a href="#c2-8">2.8</a></td></tr>
+<tr><td>shift, scale, shear, mirror by a matrix</td><td>affine matrices</td><td><a href="#c3-2">3.2</a></td></tr>
+<tr><td>rotate + move, shape must not change</td><td>rigid / similarity</td><td><a href="#c3-3">3.3</a></td></tr>
+<tr><td>3 point pairs given</td><td><code>getAffineTransform</code></td><td><a href="#c3-4">3.4</a></td></tr>
+<tr><td>tilted document, bird's-eye view, 4 corners, unwarp</td><td>perspective transform</td><td><a href="#c3-5">3.5</a></td></tr>
+<tr><td>shape descriptor, pedestrian-style features</td><td>HOG</td><td><a href="#c4-2">4.2</a></td></tr>
+<tr><td>texture, material (wood, fabric, metal), lighting-robust</td><td>LBP, energy / contrast</td><td><a href="#c4-3">4.3</a></td></tr>
+<tr><td>compare images by colour, retrieval</td><td>colour histogram + <code>compareHist</code></td><td><a href="#c4-4">4.4</a></td></tr>
+<tr><td>custom kernel, sharpen, emboss, convolution, stride</td><td><code>filter2D</code></td><td><a href="#c4-7">4.7</a></td></tr>
+<tr><td>edges: thin and clean / vertical only / second derivative</td><td>Canny / Sobel x / LoG</td><td><a href="#c4-8">4.8</a></td></tr>
+<tr><td>even lighting, threshold value given</td><td>global threshold</td><td><a href="#c5-1">5.1</a></td></tr>
+<tr><td>uneven lighting, shadow, scanned page, sudoku</td><td>adaptive threshold</td><td><a href="#c5-2">5.2</a></td></tr>
+<tr><td>choose the threshold automatically, two classes</td><td>Otsu</td><td><a href="#c5-3">5.3</a></td></tr>
+<tr><td>only the red / yellow / green object</td><td>HSV + <code>inRange</code></td><td><a href="#c5-4">5.4</a></td></tr>
+<tr><td>seed point, grow a tumour region</td><td>region growing</td><td><a href="#c5-6">5.6</a></td></tr>
+<tr><td>touching or overlapping objects, count coins</td><td>marker-based watershed</td><td><a href="#c5-7">5.7</a></td></tr>
+<tr><td>group pixels into K colours, simplify image</td><td>K-Means</td><td><a href="#c5-8">5.8</a></td></tr>
+<tr><td>signal, sensor data, spikes, anomaly, denoise 1D</td><td>wavelets (DWT)</td><td><a href="#c6-1">6.1</a></td></tr>
+<tr><td>straight lines, lanes, borders of screens or tables</td><td>Hough lines</td><td><a href="#c6-2">6.2</a></td></tr>
+<tr><td>circles, coins, balls, count round things</td><td>Hough circles</td><td><a href="#c6-3">6.3</a></td></tr>
+<tr><td>find this object in a scene, even rotated or scaled</td><td>SIFT + ratio test + homography</td><td><a href="#c6-4">6.4</a></td></tr>
+<tr><td>panorama, stitch overlapping photos</td><td>SIFT + homography warp</td><td><a href="#c6-5">6.5</a></td></tr>
+<tr><td>moving objects, intrusion, security zone</td><td>background subtraction + contours</td><td><a href="#c6-6">6.6</a></td></tr>
+<tr><td>rotate a 3D object, 4×4 matrix</td><td>3D transforms</td><td><a href="#c7-1">7.1</a></td></tr>
+<tr><td>project 3D points to the image, pinhole</td><td><code>K[R|t]</code>, <code>projectPoints</code></td><td><a href="#c7-2">7.2</a></td></tr>
+<tr><td>chessboard, find K and distortion, curved lines</td><td>calibration + undistort</td><td><a href="#c7-3">7.3</a></td></tr>
+<tr><td>3D model / point cloud from photos</td><td>COLMAP / two-view SfM</td><td><a href="#c7-5">7.5</a></td></tr>
+<tr><td>overlap of two boxes, duplicate boxes</td><td>IoU, NMS</td><td><a href="#c8-1">8.1</a></td></tr>
+<tr><td>R-CNN, region proposals, RoI pooling, RPN</td><td>two-stage detectors</td><td><a href="#c8-3">8.3</a></td></tr>
+<tr><td>precision, recall, how good is the detector</td><td>evaluation</td><td><a href="#c8-6">8.6</a></td></tr>
+<tr><td>real-time detection, webcam, fast</td><td>YOLO</td><td><a href="#c9-2">9.2</a></td></tr>
+<tr><td>compare YOLO, SSD, RetinaNet</td><td>benchmark table</td><td><a href="#c9-4">9.4</a></td></tr>
+<tr><td>unseen class / 1 example / a few examples</td><td>zero / one / few-shot</td><td><a href="#c9-5">9.5</a></td></tr>
+<tr><td>skeleton, keypoints, elbow angle, posture</td><td>pose estimation</td><td><a href="#c9-6">9.6</a></td></tr>
+  </tbody></table></div>
+</section>
+
+<!-- ======================= LAB 01 ======================= -->
+<section class="lab" id="lab1">
+  <div class="lab-head"><span class="no">LAB 01</span><h2>Image basics</h2></div>
+  <p class="focus">Everything later builds on this lab. Marks are lost here on three things: BGR vs RGB, (h, w) vs (w, h), and uint8 overflow.</p>
+
+  <article class="c" id="c1-1" data-k="array numpy pixel shape bgr rgb hsv gray imread split channels">
+    <h3><span class="n">1.1</span>An image is a NumPy array<span class="nb">nb 1.1</span></h3>
+    <p>A digital image is a function <code>f(x, y)</code> sampled on a grid. In Python it is an array of shape <code>(rows, cols, channels)</code> = <code>(h, w, 3)</code>, type <code>uint8</code> (0–255). The origin (0,0) is the <b>top-left</b> corner. OpenCV stores colour as <b>BGR</b>, not RGB.</p>
+    <div class="codebox"><pre><code>img = cv2.imread('lena.jpg')            # None if the path is wrong (no error!)
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+rgb  = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)   # before plt.imshow
+b, g, r = img[y, x]                     # row first, then column</code></pre></div>
+    <div class="ex"><b>Example:</b> lena.jpg has shape (512, 512, 3). <code>img[100, 200]</code> is the pixel at row 100, column 200, and returns three numbers in B, G, R order.</div>
+    <div class="trap"><b>Trap:</b> indexing is <code>img[y, x]</code>, but every OpenCV function takes points as <code>(x, y)</code>. Shown with matplotlib without conversion, red and blue swap and faces look blue.</div>
+  </article>
+
+  <article class="c" id="c1-2" data-k="resize crop roi slicing interpolation half size scale">
+    <h3><span class="n">1.2</span>Resize and crop<span class="nb">nb 1.2</span></h3>
+    <p>Resize changes the pixel count. Crop selects a sub-array with slicing; it copies nothing, so call <code>.copy()</code> if you will draw on it.</p>
+    <div class="use"><div class="y"><b>Use when</b>Two images must match in size, or a model needs a fixed input size, or the question says "half size".</div><div class="x"><b>Watch</b>Use <code>INTER_AREA</code> to shrink and <code>INTER_CUBIC</code>/<code>LINEAR</code> to enlarge.</div></div>
+    <div class="codebox"><pre><code>cv2.resize(img, (300, 200))                  # dsize = (WIDTH, HEIGHT)
+cv2.resize(img, None, fx=0.5, fy=0.5)        # keep aspect ratio
+crop = img[y1:y2, x1:x2]                     # rows, then columns</code></pre></div>
+    <div class="trap"><b>Trap:</b> <code>img.shape</code> gives (h, w) but <code>resize</code> wants (w, h). For a 512×300 target you write <code>(512, 300)</code> and get shape (300, 512, 3).</div>
+  </article>
+
+  <article class="c" id="c1-3" data-k="gaussian blur smooth noise kernel sigma">
+    <h3><span class="n">1.3</span>Gaussian blur<span class="nb">nb 1.3</span></h3>
+    <p>Each pixel becomes a weighted average of its neighbours, with the centre weighted most (bell curve). It removes noise and fine detail.</p>
+    <div class="codebox"><pre><code>cv2.GaussianBlur(img, (5, 5), 0)    # (k, k) must be odd; sigma 0 = auto from k</code></pre></div>
+    <div class="ex"><b>Example:</b> 5×5 just softens noise; 31×31 makes faces unrecognisable. Blur before Canny, Otsu and HoughCircles to stop noise creating false edges.</div>
+    <div class="trap"><b>Trap:</b> an even kernel size (4, 4) raises an error.</div>
+  </article>
+
+  <article class="c" id="c1-4" data-k="draw line rectangle circle polygon fillpoly puttext text canvas gettextsize">
+    <h3><span class="n">1.4</span>Drawing and text<span class="nb">nb 1.4</span></h3>
+    <p>Drawing functions write directly into the array (in place). Colour is a BGR tuple; thickness <code>-1</code> fills the shape.</p>
+    <div class="codebox"><pre><code>canvas = np.zeros((400, 400, 3), np.uint8)
+cv2.rectangle(canvas, (x1, y1), (x2, y2), (0, 255, 0), 2)
+cv2.circle(canvas, (cx, cy), r, (0, 0, 255), -1)
+cv2.fillPoly(canvas, [np.int32(pts)], (0, 255, 255))
+cv2.putText(canvas, 'Text', (x, y), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255,255,255), 2)
+(tw, th), _ = cv2.getTextSize('Text', cv2.FONT_HERSHEY_SIMPLEX, 1.5, 2)   # to centre text</code></pre></div>
+    <div class="trap"><b>Trap:</b> the <code>putText</code> position is the <b>bottom-left</b> of the text. Points must be ints, so wrap with <code>int()</code> after any calculation.</div>
+  </article>
+
+  <article class="c" id="c1-5" data-k="rotate rotation getrotationmatrix2d warpaffine angle no crop canvas">
+    <h3><span class="n">1.5</span>Rotation<span class="nb">nb 1.5</span></h3>
+    <p><code>getRotationMatrix2D</code> builds a 2×3 matrix that rotates about a centre and scales. A positive angle turns <b>counter-clockwise</b>. <code>warpAffine</code> applies it.</p>
+    <div class="codebox"><pre><code>M = cv2.getRotationMatrix2D((w/2, h/2), 45, 1.0)
+rot = cv2.warpAffine(img, M, (w, h))
+# no-crop: new size nw = h*|sin|+w*|cos|, nh = h*|cos|+w*|sin|
+# then shift: M[0,2] += nw/2 - w/2 ; M[1,2] += nh/2 - h/2</code></pre></div>
+    <div class="ex"><b>Example:</b> at 45° on the same canvas the corners get cut. Either use scale 0.7, or enlarge the canvas with the formula above (<code>rotate_no_crop</code> in the notebook).</div>
+  </article>
+
+  <article class="c" id="c1-6" data-k="add addweighted blend overlay transparent mask bitwise and or not combine saturate overflow">
+    <h3><span class="n">1.6</span>Add, blend, mask<span class="nb">nb 1.6</span></h3>
+    <p><code>cv2.add</code> adds with saturation (stops at 255). <code>addWeighted</code> computes <code>α·A + β·B + γ</code>. A mask is a 1-channel uint8 image: 255 = keep, 0 = drop.</p>
+    <div class="codebox"><pre><code>blend = cv2.addWeighted(A, 0.7, B, 0.3, 0)
+fg = cv2.bitwise_and(A, A, mask=mask)
+bg = cv2.bitwise_and(B, B, mask=cv2.bitwise_not(mask))
+out = cv2.bitwise_or(fg, bg)          # shape from A, rest from B</code></pre></div>
+    <div class="trap"><b>Trap:</b> NumPy <code>A + B</code> wraps around (200 + 100 = 44). Both images must have the same size <b>and</b> channel count, so resize first.</div>
+  </article>
+
+  <article class="c" id="c1-7" data-k="histogram equalization equalizehist contrast pandas describe statistics mean std">
+    <h3><span class="n">1.7</span>Equalization and pixel statistics<span class="nb">nb 1.7</span></h3>
+    <p>Equalization spreads the intensity histogram over 0–255, which raises contrast (details in <a href="#c2-2">2.2</a>). For statistics, flatten the pixels into a table and call <code>describe()</code>.</p>
+    <div class="codebox"><pre><code>eq = cv2.equalizeHist(gray)
+pd.DataFrame(img.reshape(-1, 3), columns=['B','G','R']).describe()</code></pre></div>
+  </article>
+
+  <details class="viva"><summary>Viva quick-fire: Lab 01 theory</summary><dl>
+    <dt>What is computer vision?</dt><dd>Making computers interpret and understand images and video, then make decisions from them.</dd>
+    <dt>Classification vs detection vs segmentation?</dt><dd>One label per image / label + box per object / label per pixel.</dd>
+    <dt>11 fundamental steps of DIP?</dt><dd>Acquisition, enhancement, restoration, colour processing, wavelets &amp; multiresolution, compression, morphological processing, segmentation, representation &amp; description, recognition, all around a knowledge base. Acquisition is first; segmentation is the hardest.</dd>
+    <dt>5 purposes of image processing?</dt><dd>Visualization, sharpening &amp; restoration, retrieval, measurement of pattern, recognition.</dd>
+    <dt>Digital image definition?</dt><dd><code>f(x, y)</code> where x, y and the intensity are all finite and discrete; an M×N matrix with origin at the top-left.</dd>
+    <dt>Name CV libraries.</dt><dd>OpenCV, scikit-image, Pillow, TorchVision, TensorFlow, Keras, PyTorch, OpenVINO, Hugging Face, Caffe, Detectron2.</dd>
+    <dt>SIFT vs SURF vs HOG?</dt><dd>SIFT: scale-invariant keypoints + descriptors. SURF: a faster SIFT-like method. HOG: gradient-orientation descriptor for detection.</dd>
+  </dl></details>
+</section>
+
+<!-- ======================= LAB 02 ======================= -->
+<section class="lab" id="lab2">
+  <div class="lab-head"><span class="no">LAB 02</span><h2>Point-wise intensity processing</h2></div>
+  <p class="focus">Each output pixel depends only on the same input pixel (no neighbours, no kernels). The usual order: equalize → colour map → balance → threshold → log/gamma → fuse → apply to video.</p>
+
+  <article class="c" id="c2-1" data-k="histogram calchist intensity distribution">
+    <h3><span class="n">2.1</span>Histogram<span class="nb">nb 2.1</span></h3>
+    <p>A count of how many pixels have each intensity. A narrow peak means low contrast; a peak near 0 means a dark image; two peaks (bimodal) mean object and background are separable by one threshold.</p>
+    <div class="codebox"><pre><code>hist = cv2.calcHist([gray], [0], None, [256], [0, 256])   # [img],[channel],mask,[bins],[range]
+plt.plot(hist)</code></pre></div>
+    <div class="trap"><b>Trap:</b> every argument except the mask is a <b>list</b>. To prove an enhancement worked, plot the histograms before and after.</div>
+  </article>
+
+  <article class="c" id="c2-2" data-k="equalization equalizehist contrast low contrast xray cdf ycrcb colour equalize clahe">
+    <h3><span class="n">2.2</span>Histogram equalization<span class="nb">nb 2.1</span></h3>
+    <p>Maps each intensity through the cumulative distribution (CDF), so crowded intensity ranges get spread out over the full 0–255 range.</p>
+    <div class="use"><div class="y"><b>Use when</b>Low contrast, washed out, underexposed, X-ray, "redistribute intensities".</div><div class="x"><b>Avoid when</b>The image is already high contrast; it boosts noise in flat areas.</div></div>
+    <div class="codebox"><pre><code>eq = cv2.equalizeHist(gray)                       # 1-channel uint8 only
+ycc = cv2.cvtColor(img, cv2.COLOR_BGR2YCrCb)      # colour image:
+ycc[:,:,0] = cv2.equalizeHist(ycc[:,:,0])         # equalize brightness only
+out = cv2.cvtColor(ycc, cv2.COLOR_YCrCb2BGR)</code></pre></div>
+    <div class="trap"><b>Trap:</b> equalizing B, G and R separately shifts the colours. Equalize <b>before</b> applying a colour map, because the colour map output is 3-channel.</div>
+  </article>
+
+  <article class="c" id="c2-3" data-k="colormap applycolormap false colour jet bone hot heat map">
+    <h3><span class="n">2.3</span>Colour maps (false colour)<span class="nb">nb 2.3</span></h3>
+    <p>Replaces each gray level with a colour from a palette. The eye separates colours better than shades of gray, so subtle differences become visible.</p>
+    <div class="codebox"><pre><code>cv2.applyColorMap(gray_u8, cv2.COLORMAP_JET)    # also BONE (CT look), HOT, INFERNO</code></pre></div>
+    <div class="ex"><b>Example:</b> on an equalized X-ray, JET shows dense bone as red and soft tissue as blue. BONE keeps a natural medical look.</div>
+  </article>
+
+  <article class="c" id="c2-4" data-k="colour balance gray world cast tint white balance">
+    <h3><span class="n">2.4</span>Gray-world colour balance<span class="nb">nb 2.4</span></h3>
+    <p>Assumes the average colour of a scene should be gray. Scale each channel so its mean equals the overall mean: <code>C' = C · (mean_all / mean_C)</code>.</p>
+    <div class="codebox"><pre><code>f = img.astype(np.float32)
+m = f.reshape(-1, 3).mean(0)
+out = np.clip(f * (m.mean() / m), 0, 255).astype(np.uint8)</code></pre></div>
+    <div class="trap"><b>Trap:</b> do the maths in float, then clip, then convert back to uint8.</div>
+  </article>
+
+  <article class="c" id="c2-5" data-k="threshold mask percentile otsu isolate bright tissue">
+    <h3><span class="n">2.5</span>Threshold masks<span class="nb">nb 2.5</span></h3>
+    <p>Keep only pixels above T, then apply the mask. A fixed T suits one image; a <b>percentile</b> T (for example the 90th, the brightest 10 %) or <b>Otsu</b> adapts to each image.</p>
+    <div class="codebox"><pre><code>T = np.percentile(gray, 90)
+_, mask = cv2.threshold(gray, T, 255, cv2.THRESH_BINARY)
+only = cv2.bitwise_and(gray, gray, mask=mask)</code></pre></div>
+  </article>
+
+  <article class="c" id="c2-6" data-k="log transform gamma power law lut dark details brighten darken highlights">
+    <h3><span class="n">2.6</span>Log and gamma transforms<span class="nb">nb 2.6</span></h3>
+    <p><b>Log</b> <code>s = c·log(1 + r)</code> with <code>c = 255 / log(1 + max)</code>: strongly expands dark values and compresses bright ones. <b>Gamma</b> <code>s = 255·(r/255)^γ</code>: γ &lt; 1 brightens, γ &gt; 1 darkens, γ = 1 changes nothing.</p>
+    <div class="use"><div class="y"><b>Log when</b>Detail is hidden near black (dark background, faint edges).</div><div class="y"><b>Gamma when</b>You want controlled midtone change. Use γ&gt;1 to suppress bright glare.</div></div>
+    <div class="codebox"><pre><code>lut = np.array([((i/255)**gamma)*255 for i in range(256)]).astype(np.uint8)
+out = cv2.LUT(img, lut)                   # fast, works on colour too</code></pre></div>
+    <div class="trap"><b>Trap:</b> on an image that is already bright, log washes everything out. Check the histogram first.</div>
+  </article>
+
+  <article class="c" id="c2-7" data-k="fusion fuse ct mri addweighted overlay medical weighted">
+    <h3><span class="n">2.7</span>Weighted fusion<span class="nb">nb 2.7</span></h3>
+    <p>Combine two <b>aligned</b> images pixel by pixel: <code>out = α·A + (1−α)·B</code>. Choose α by which modality matters more. CT shows bone and MRI shows soft tissue.</p>
+    <div class="codebox"><pre><code>B = cv2.resize(B, (A.shape[1], A.shape[0]))       # same size + channels first
+fused = cv2.addWeighted(A, 0.6, B, 0.4, 0)</code></pre></div>
+  </article>
+
+  <article class="c" id="c2-8" data-k="video videocapture webcam frame loop videowriter fourcc hstack real-time">
+    <h3><span class="n">2.8</span>Video processing loop<span class="nb">nb 2.8</span></h3>
+    <p>A video is a sequence of images. Read frames in a loop, process each one like a still image, and optionally write them out.</p>
+    <div class="codebox"><pre><code>cap = cv2.VideoCapture('in.mp4')          # 0 = webcam
+fps = cap.get(cv2.CAP_PROP_FPS)
+out = cv2.VideoWriter('out.mp4', cv2.VideoWriter_fourcc(*'mp4v'), fps, (W, H))
+while True:
+    ok, frame = cap.read()
+    if not ok: break
+    res = process(frame)
+    out.write(res)                         # res size must equal (W, H)
+    cv2.imshow('win', res)
+    if cv2.waitKey(1) &amp; 0xFF == ord('q'): break
+cap.release(); out.release(); cv2.destroyAllWindows()</code></pre></div>
+    <div class="trap"><b>Trap:</b> if the frame size differs from the VideoWriter size, or you forget <code>release()</code>, the output file is empty. <code>np.hstack</code> needs equal heights and channel counts, so convert gray frames to BGR first.</div>
+  </article>
+
+  <details class="viva"><summary>Viva quick-fire: Lab 02</summary><dl>
+    <dt>Why is this "point-wise"?</dt><dd>The output at a pixel depends only on that pixel's input value, not on its neighbours.</dd>
+    <dt>Log vs gamma?</dt><dd>Log has a fixed strong curve for dark details. Gamma is tunable in both directions.</dd>
+    <dt>Which gamma suppresses bright glare?</dt><dd>γ &gt; 1 (darkens highlights).</dd>
+    <dt>Why convert to float before log or gamma?</dt><dd>To avoid uint8 overflow and integer truncation; clip back to 0–255 at the end.</dd>
+    <dt>Fusion requirements?</dt><dd>Same size, same channels, images aligned (registered).</dd>
+  </dl></details>
+</section>
+
+<!-- ======================= LAB 03 ======================= -->
+<section class="lab" id="lab3">
+  <div class="lab-head"><span class="no">LAB 03</span><h2>Geometric transformations</h2></div>
+  <p class="focus">A geometric transform moves pixels; it does not change their colour. Everything is a matrix, and the exam expects you to build them by hand with NumPy.</p>
+
+  <article class="c" id="c3-1" data-k="hierarchy linear affine projective homogeneous coordinates degrees of freedom matrix">
+    <h3><span class="n">3.1</span>The transformation family<span class="nb">nb 3.1</span></h3>
+    <div class="tbl"><table><thead><tr><th>Type</th><th>Matrix</th><th>Preserves</th><th>DOF</th><th>Points needed</th></tr></thead><tbody>
+      <tr><td>Translation</td><td>3×3, <code>[1 0 tx; 0 1 ty]</code></td><td>everything except position</td><td>2</td><td>1</td></tr>
+      <tr><td>Rigid (R + T)</td><td>rotation + translation</td><td>shape and size</td><td>3</td><td>2</td></tr>
+      <tr><td>Similarity (S + R + T)</td><td>uniform scale added</td><td>shape and angles</td><td>4</td><td>2</td></tr>
+      <tr><td>Affine</td><td>2×3, any 6 values</td><td>straight and parallel lines</td><td>6</td><td>3</td></tr>
+      <tr><td>Projective (homography)</td><td>3×3, 8 free</td><td>straight lines only</td><td>8</td><td>4</td></tr>
+    </tbody></table></div>
+    <p><b>Homogeneous coordinates:</b> write a point as <code>(x, y, 1)</code>. Translation then becomes a matrix multiplication, so any chain of steps collapses into one matrix: <code>M = T @ R @ S</code>, applied <b>right to left</b> (S first).</p>
+    <div class="trap"><b>Trap:</b> a 2×2 matrix can never translate, because it always maps the origin to itself. That is why the 3rd column (or 3×3 form) exists.</div>
+  </article>
+
+  <article class="c" id="c3-2" data-k="scale shear reflect mirror flip translate shift matrix warpaffine centre pin">
+    <h3><span class="n">3.2</span>Scale, rotate, shear, reflect, translate<span class="nb">nb 3.2</span></h3>
+    <div class="tbl"><table><thead><tr><th>Effect</th><th>2×2 part</th><th>Undo with</th></tr></thead><tbody>
+      <tr><td>Scale</td><td><code>[[sx,0],[0,sy]]</code></td><td>1/sx, 1/sy</td></tr>
+      <tr><td>Rotate θ</td><td><code>[[cos,−sin],[sin,cos]]</code></td><td>−θ</td></tr>
+      <tr><td>Shear (x)</td><td><code>[[1,k],[0,1]]</code> → x' = x + k·y</td><td>−k</td></tr>
+      <tr><td>Reflect</td><td><code>[[−1,0],[0,1]]</code> + shift by w</td><td>itself</td></tr>
+    </tbody></table></div>
+    <p>To do any of these <b>about the centre</b>: move the centre to the origin, transform, move it back: <code>T(c) @ A @ T(−c)</code>. In general, to pin a point: <code>t = target − A·source</code>.</p>
+    <div class="codebox"><pre><code>M = T(cx, cy) @ S(0.5, 0.5) @ T(-cx, -cy)
+out = cv2.warpAffine(img, M[:2].astype(np.float32), (w, h))   # pass the top 2 rows</code></pre></div>
+    <div class="trap"><b>Trap:</b> with y pointing down, the standard rotation matrix turns <b>clockwise</b> on screen, the opposite of <code>getRotationMatrix2D</code>. Shear makes the image wider: give a canvas of <code>w + k·h</code>.</div>
+  </article>
+
+  <article class="c" id="c3-3" data-k="rigid similarity compose combine order right to left one matrix">
+    <h3><span class="n">3.3</span>Rigid and similarity (composition)<span class="nb">nb 3.3</span></h3>
+    <p><b>Rigid</b> = rotate + translate (a "pick it up and move it" motion). <b>Similarity</b> = rigid + uniform scale. Build them by multiplying matrices.</p>
+    <div class="codebox"><pre><code>rigid = T(tx, ty) @ T(cx, cy) @ R(θ) @ T(-cx, -cy)
+sim   = T(tx, ty) @ T(cx, cy) @ R(θ) @ S(s, s) @ T(-cx, -cy)</code></pre></div>
+    <div class="ex"><b>Example:</b> "the logo is too small, rotated 20° and in the wrong corner. Fix it in one step" calls for a similarity transform.</div>
+  </article>
+
+  <article class="c" id="c3-4" data-k="affine three points getaffinetransform solve">
+    <h3><span class="n">3.4</span>Affine from 3 point pairs<span class="nb">nb 3.4</span></h3>
+    <p>6 unknowns need 3 point pairs, and each pair gives 2 equations. OpenCV solves it for you.</p>
+    <div class="codebox"><pre><code>A = cv2.getAffineTransform(np.float32(src3), np.float32(dst3))   # 2x3
+out = cv2.warpAffine(img, A, (w, h))</code></pre></div>
+  </article>
+
+  <article class="c" id="c3-5" data-k="perspective homography bird eye four points getperspectivetransform warpperspective document unwarp order corners">
+    <h3><span class="n">3.5</span>Perspective (4 points)<span class="nb">nb 3.5</span></h3>
+    <p>A homography maps any quadrilateral to any other, which is what undoes a camera viewing a plane at an angle. The third row makes far points shrink: <code>x' = (a·x + b·y + c) / (g·x + h·y + 1)</code>.</p>
+    <div class="use"><div class="y"><b>Use when</b>Tilted document, book page, board, screen; bird's-eye road view; place an image into a tilted frame.</div><div class="x"><b>Not when</b>Only 3 points are given, or parallel lines must stay parallel (that is affine).</div></div>
+    <div class="codebox"><pre><code>src = np.float32([tl, tr, br, bl])                     # SAME order in src and dst
+dst = np.float32([[0,0],[W-1,0],[W-1,H-1],[0,H-1]])
+H = cv2.getPerspectiveTransform(src, dst)
+flat = cv2.warpPerspective(img, H, (W, H))
+# more than 4 noisy points: H, _ = cv2.findHomography(src, dst, cv2.RANSAC)</code></pre></div>
+    <div class="ex"><b>Example:</b> the notebook finds the sudoku's 4 corners automatically: adaptive threshold → largest contour → <code>approxPolyDP</code> → 4 points.</div>
+    <div class="trap"><b>Trap:</b> points must be float32, exactly 4, in matching order. Mixed-up order gives a twisted, mirrored output.</div>
+  </article>
+
+  <details class="viva"><summary>Viva quick-fire: Lab 03</summary><dl>
+    <dt>Geometric vs photometric?</dt><dd>Geometric moves pixels; photometric changes their brightness or colour.</dd>
+    <dt>Why homogeneous coordinates?</dt><dd>So translation is a matrix multiplication, and many steps combine into one matrix.</dd>
+    <dt>Affine vs projective?</dt><dd>Affine keeps parallel lines parallel (3 points, 6 DOF). Projective keeps only straightness (4 points, 8 DOF).</dd>
+    <dt>Order of <code>T @ R @ S</code>?</dt><dd>Applied right to left: scale, then rotate, then translate.</dd>
+  </dl></details>
+</section>
+
+<!-- ======================= LAB 04 ======================= -->
+<section class="lab" id="lab4">
+  <div class="lab-head"><span class="no">LAB 04</span><h2>Feature extraction, filtering, edges</h2></div>
+  <p class="focus">A feature turns an image into a short vector of numbers (shape, texture, colour) that a classifier can compare. Most features here are histograms: measure something at each pixel, then count.</p>
+
+  <article class="c" id="c4-1" data-k="sobel gradient magnitude angle direction cartToPolar derivative">
+    <h3><span class="n">4.1</span>Sobel gradients<span class="nb">nb 4.1</span></h3>
+    <p>The gradient measures how fast intensity changes. <code>gx</code> responds to vertical edges and <code>gy</code> to horizontal ones. Magnitude = <code>√(gx² + gy²)</code>; direction = <code>atan2(gy, gx)</code>. HOG, HED, HIG and Canny are all built on this.</p>
+    <div class="codebox"><pre><code>gx = cv2.Sobel(gray, cv2.CV_64F, 1, 0, ksize=3)
+gy = cv2.Sobel(gray, cv2.CV_64F, 0, 1, ksize=3)
+mag, ang = cv2.cartToPolar(gx, gy, angleInDegrees=True)
+show(cv2.convertScaleAbs(mag))</code></pre></div>
+    <div class="trap"><b>Trap:</b> with output depth uint8 the negative gradients (dark-to-bright edges) are lost. Use <code>CV_64F</code>, then <code>convertScaleAbs</code> for display.</div>
+  </article>
+
+  <article class="c" id="c4-2" data-k="hog histogram oriented gradients shape pedestrian detection skimage cells blocks">
+    <h3><span class="n">4.2</span>HOG: Histogram of Oriented Gradients<span class="nb">nb 4.2</span></h3>
+    <p>Split the image into cells (8×8). In each cell, build a 9-bin histogram of gradient directions weighted by magnitude. Normalise over blocks of 2×2 cells. It keeps the <b>layout</b> of edges, which describes shape.</p>
+    <div class="use"><div class="y"><b>Use when</b>Shape, object or pedestrian detection.</div><div class="x"><b>Avoid when</b>Texture or colour matter, or the object rotates a lot.</div></div>
+    <div class="codebox"><pre><code>from skimage.feature import hog
+feat, vis = hog(cv2.resize(gray, (64, 128)), orientations=9, pixels_per_cell=(8, 8),
+                cells_per_block=(2, 2), visualize=True)     # 64x128 -> 3780 values</code></pre></div>
+    <div class="trap"><b>Trap:</b> different image sizes give different vector lengths. Resize to a fixed size before comparing.</div>
+  </article>
+
+  <article class="c" id="c4-3" data-k="lbp local binary pattern texture material wood fabric metal face lighting uniform">
+    <h3><span class="n">4.3</span>LBP: Local Binary Pattern<span class="nb">nb 4.3</span></h3>
+    <p>Compare each pixel with its P neighbours on a circle of radius R: brighter = 1, darker = 0. The P bits form a code describing local texture. The histogram of codes is the feature. Brightness shifts cancel out, so it is robust to lighting.</p>
+    <div class="codebox"><pre><code>from skimage.feature import local_binary_pattern
+lbp = local_binary_pattern(gray, P=8, R=1, method='uniform')      # codes 0..P+1
+hist, _ = np.histogram(lbp, bins=10, range=(0, 10), density=True)</code></pre></div>
+    <div class="ex"><b>Example:</b> for material classification (wood, metal, fabric), compute LBP + energy/contrast histograms per sample, then use a nearest-neighbour or SVM classifier.</div>
+  </article>
+
+  <article class="c" id="c4-4" data-k="colour color histogram hsv comparehist correlation retrieval calchist">
+    <h3><span class="n">4.4</span>Colour histogram + comparison<span class="nb">nb 4.4</span></h3>
+    <p>Count pixels per colour bin. Use HSV and drop V (keep H and S) so lighting changes affect it less. Compare two histograms with <code>compareHist</code>.</p>
+    <div class="codebox"><pre><code>hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+h = cv2.calcHist([hsv], [0, 1], None, [30, 32], [0, 180, 0, 256])
+h = cv2.normalize(h, h).flatten()
+cv2.compareHist(h1, h2, cv2.HISTCMP_CORREL)       # 1 = identical; CHISQR/BHATTACHARYYA: 0 = identical</code></pre></div>
+    <div class="ex"><b>Example:</b> lena vs a darker lena gives H-S correlation 0.999; lena vs messi gives about 0.</div>
+  </article>
+
+  <article class="c" id="c4-5" data-k="hed hig edge direction histogram intensity gradient 8 bins 9 bins">
+    <h3><span class="n">4.5</span>HED and HIG<span class="nb">nb 4.5</span></h3>
+    <p><b>HED</b> (Histogram of Edge Directions): 8 bins of 45° over 0–360°, counting edge pixels. <b>HIG</b> (Histogram of Intensity Gradients): 9 bins of 20° over 0–180°, weighted by magnitude, over the whole image. Unlike HOG, both are global, with no cells and so no location information.</p>
+    <div class="trap"><b>Trap (manual code):</b> negative angles get dropped unless you wrap them into range (<code>ang % 360</code>). The manual's text and code also disagree on HIG's range (0–360 vs 0–180), so state which one you use.</div>
+  </article>
+
+  <article class="c" id="c4-6" data-k="texture energy contrast smooth rough local std variation">
+    <h3><span class="n">4.6</span>Texture energy and contrast<span class="nb">nb 4.6</span></h3>
+    <p><b>Energy</b> = sum of squared intensities in a window (signal strength). <b>Contrast</b> = local standard deviation (variation). Smooth surfaces have low contrast and rough ones high.</p>
+    <div class="codebox"><pre><code>f = gray.astype(np.float64)                     # float! squares overflow uint8
+energy = cv2.boxFilter(f**2, -1, (7, 7), normalize=False)
+m = cv2.blur(f, (7, 7)); contrast = np.sqrt(np.maximum(cv2.blur(f**2, (7, 7)) - m**2, 0))</code></pre></div>
+  </article>
+
+  <article class="c" id="c4-7" data-k="filter2d convolution kernel box sharpen emboss gaussian scharr valid same stride padding">
+    <h3><span class="n">4.7</span>Filtering and convolution<span class="nb">nb 4.7</span></h3>
+    <p>A kernel slides over the image, and each output pixel is the weighted sum under it. The kernel decides the effect: averaging blurs, a centre-heavy kernel sharpens, asymmetric weights emboss.</p>
+    <div class="tbl"><table><thead><tr><th>Kernel</th><th>Effect</th></tr></thead><tbody>
+      <tr><td><code>np.ones((k,k))/k²</code></td><td>box blur (blocky)</td></tr>
+      <tr><td><code>g @ g.T</code> from <code>getGaussianKernel</code></td><td>smooth natural blur</td></tr>
+      <tr><td><code>[[0,-1,0],[-1,5,-1],[0,-1,0]]</code></td><td>sharpen</td></tr>
+      <tr><td><code>[[-2,-1,0],[-1,1,1],[0,1,2]]</code></td><td>emboss</td></tr>
+      <tr><td>Sobel / Scharr</td><td>derivative (Scharr is more accurate at 3×3)</td></tr>
+    </tbody></table></div>
+    <div class="codebox"><pre><code>out = cv2.filter2D(img, -1, kernel)                        # -1 = same depth as input
+same = cv2.filter2D(gray, -1, k, borderType=cv2.BORDER_CONSTANT)   # zero padding, same size
+valid = same[p:-p, p:-p]                                   # p = k//2, smaller output
+stride2 = valid[::2, ::2]                                  # filter2D has NO stride argument</code></pre></div>
+    <div class="trap"><b>Trap (manual code):</b> <code>getGaussianKernel</code> returns a k×1 column, so used alone it blurs vertically only. Make it 2D with <code>g @ g.T</code>.</div>
+  </article>
+
+  <article class="c" id="c4-8" data-k="edge detection sobel prewitt laplacian log marr hildreth canny auto canny threshold">
+    <h3><span class="n">4.8</span>Edge detectors<span class="nb">nb 4.8</span></h3>
+    <div class="tbl"><table><thead><tr><th>Method</th><th>Idea</th><th>Pick when</th></tr></thead><tbody>
+      <tr><td>Sobel + threshold</td><td>1st derivative; thick edges</td><td>you need edge direction/strength</td></tr>
+      <tr><td>Prewitt</td><td>like Sobel, equal weights</td><td>simple, asked by name</td></tr>
+      <tr><td>LoG (Marr-Hildreth)</td><td>blur + Laplacian (2nd derivative); edges at zero crossings</td><td>"second derivative", multi-scale</td></tr>
+      <tr><td>Canny</td><td>blur → gradient → non-max suppression (thin) → hysteresis</td><td>thin, clean, connected edges (default choice)</td></tr>
+    </tbody></table></div>
+    <div class="codebox"><pre><code>edges = cv2.Canny(cv2.GaussianBlur(gray, (5, 5), 0), 50, 150)   # low:high ≈ 1:2 or 1:3
+v = np.median(gray); edges = cv2.Canny(gray, int(0.67*v), int(1.33*v))   # auto-Canny</code></pre></div>
+    <div class="ex"><b>Example:</b> too many noisy edges → raise both thresholds or blur more. Broken edges → lower the low threshold.</div>
+  </article>
+
+  <details class="viva"><summary>Viva quick-fire: Lab 04</summary><dl>
+    <dt>HOG vs LBP?</dt><dd>HOG captures shape (gradient directions per cell); LBP captures micro-texture (neighbour comparisons).</dd>
+    <dt>Why is LBP robust to lighting?</dt><dd>It compares neighbours to the centre, so adding a constant brightness changes nothing.</dd>
+    <dt>Why drop V in a colour histogram?</dt><dd>V carries brightness, so dropping it makes the comparison robust to lighting.</dd>
+    <dt>Canny's 4 steps?</dt><dd>Gaussian blur, gradient, non-maximum suppression, hysteresis thresholding.</dd>
+    <dt>Valid vs same convolution?</dt><dd>Valid: no padding, output smaller by k−1. Same: padded, output the same size.</dd>
+  </dl></details>
+</section>
+
+<!-- ======================= LAB 05 ======================= -->
+<section class="lab" id="lab5">
+  <div class="lab-head"><span class="no">LAB 05</span><h2>Image segmentation</h2></div>
+  <p class="focus">Segmentation labels every pixel (object or background, or which region). Marks come from choosing the right method for the scenario, testing 3+ parameter values, and explaining what goes wrong when a value is too small or too large.</p>
+
+  <article class="c" id="c5-1" data-k="global threshold binary inverse thresh_binary_inv tozero trunc">
+    <h3><span class="n">5.1</span>Global threshold<span class="nb">nb 5.1</span></h3>
+    <p>One value T for the whole image: pixels above T become 255 and the rest 0. Fast and simple, but it only works if lighting is even.</p>
+    <div class="codebox"><pre><code>T, mask = cv2.threshold(gray, 127, 255, cv2.THRESH_BINARY)     # returns a TUPLE
+# THRESH_BINARY_INV: dark objects become white (needed for contours/watershed)</code></pre></div>
+    <div class="ex"><b>Example:</b> sudoku.png is darker on the left (mean 81) than the right (125). No single T works: T = 60 loses text in the dark corner, and T = 110 turns the left side black.</div>
+  </article>
+
+  <article class="c" id="c5-2" data-k="adaptive threshold uneven lighting shadow document mean gaussian blocksize C">
+    <h3><span class="n">5.2</span>Adaptive threshold<span class="nb">nb 5.1</span></h3>
+    <p>Each pixel gets its own threshold: the mean (or Gaussian-weighted mean) of its <code>blockSize × blockSize</code> neighbourhood, minus C. Because T follows the local lighting, shadows stop mattering.</p>
+    <div class="use"><div class="y"><b>Use when</b>Uneven light, shadows, phone photos of documents, text.</div><div class="x"><b>Avoid when</b>Objects are bigger than the block: their flat interior gets broken up.</div></div>
+    <div class="codebox"><pre><code>cv2.adaptiveThreshold(gray, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY, 21, 10)</code></pre></div>
+    <div class="tbl"><table><thead><tr><th>Param</th><th>Too small</th><th>Too large</th></tr></thead><tbody>
+      <tr><td><code>blockSize</code> (odd)</td><td>hollow, broken strokes; noise</td><td>acts like global; shadow problems return</td></tr>
+      <tr><td><code>C</code></td><td>speckle noise</td><td>thin text fades</td></tr>
+    </tbody></table></div>
+    <div class="trap"><b>Trap:</b> returns only the mask (no tuple), needs 1-channel uint8, and blockSize must be odd and &gt; 1.</div>
+  </article>
+
+  <article class="c" id="c5-3" data-k="otsu automatic threshold bimodal between class variance">
+    <h3><span class="n">5.3</span>Otsu's threshold<span class="nb">nb 5.1</span></h3>
+    <p>Tries every T and keeps the one with the maximum between-class variance <code>w0·w1·(μ0 − μ1)²</code>, which is the valley between two histogram peaks. Assumes a <b>bimodal</b> histogram.</p>
+    <div class="codebox"><pre><code>T, mask = cv2.threshold(cv2.GaussianBlur(gray, (5,5), 0), 0, 255,
+                        cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)   # 0 is ignored; T is returned</code></pre></div>
+    <div class="trap"><b>Trap:</b> fails under uneven lighting or with more than 2 classes (use adaptive or K-Means). Blur first to sharpen the histogram peaks.</div>
+  </article>
+
+  <article class="c" id="c5-4" data-k="hsv colour color threshold inrange red yellow green hue robot sorting">
+    <h3><span class="n">5.4</span>HSV colour thresholding<span class="nb">nb 5.4</span></h3>
+    <p>HSV separates colour (Hue) from brightness (Value), so "only the yellow ball" becomes a simple range on H. In OpenCV H is 0–179 (degrees halved), and S and V are 0–255.</p>
+    <div class="codebox"><pre><code>hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+yellow = cv2.inRange(hsv, (20, 100, 100), (35, 255, 255))
+red = cv2.inRange(hsv, (0,120,70), (10,255,255)) | cv2.inRange(hsv, (170,120,70), (179,255,255))
+print(cv2.cvtColor(np.uint8([[[B, G, R]]]), cv2.COLOR_BGR2HSV))   # find H of any colour</code></pre></div>
+    <div class="tbl"><table><thead><tr><th>Colour</th><th>H range (OpenCV)</th></tr></thead><tbody>
+      <tr><td>Red</td><td>0–10 <b>and</b> 170–179</td></tr><tr><td>Orange</td><td>10–20</td></tr><tr><td>Yellow</td><td>20–35</td></tr><tr><td>Green</td><td>35–85</td></tr><tr><td>Blue</td><td>100–130</td></tr>
+    </tbody></table></div>
+    <div class="trap"><b>Trap:</b> red wraps around 0, so you need two ranges OR-ed together. Raise the S minimum to drop gray and white pixels.</div>
+  </article>
+
+  <article class="c" id="c5-5" data-k="canny hysteresis strong weak edges boundary outline">
+    <h3><span class="n">5.5</span>Hysteresis (Canny) for boundaries<span class="nb">nb 5.5</span></h3>
+    <p>Pixels above <b>high</b> are strong edges; those below <b>low</b> are dropped. Pixels in between are kept only if connected to a strong edge, which keeps real edges continuous and removes isolated noise.</p>
+    <div class="ex"><b>Example:</b> on the coins, 30/90 gives many texture edges, 100/200 gives clean outlines, and 200/400 leaves outlines broken.</div>
+  </article>
+
+  <article class="c" id="c5-6" data-k="region growing seed tumour mri connected 4 8 connectivity">
+    <h3><span class="n">5.6</span>Region growing<span class="nb">nb 5.6</span></h3>
+    <p>Start from a seed pixel. Repeatedly add neighbours (4- or 8-connected) whose intensity is within a threshold of the seed (or of the running region mean). It stops when no neighbour qualifies. The result is one <b>connected</b> region.</p>
+    <div class="use"><div class="y"><b>Use when</b>You know where the object is (a click or seed), e.g. a tumour, and other areas have similar intensity but are not connected to it.</div><div class="x"><b>Watch</b>Too high a threshold leaks into the background; too low stops early.</div></div>
+  </article>
+
+  <article class="c" id="c5-7" data-k="watershed touching overlapping coins count markers distance transform sure foreground background">
+    <h3><span class="n">5.7</span>Marker-based watershed<span class="nb">nb 5.7</span></h3>
+    <p>Think of the image as terrain flooded from markers; where floods from two markers meet, a boundary (dam) is built. That separates <b>touching</b> objects that one threshold would merge into a single blob.</p>
+    <div class="codebox"><pre><code>_, th = cv2.threshold(g, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)  # objects white
+opening = cv2.morphologyEx(th, cv2.MORPH_OPEN, k, iterations=2)  # 1 remove noise
+sure_bg = cv2.dilate(opening, k, iterations=3)                   # 2 surely background
+dist = cv2.distanceTransform(opening, cv2.DIST_L2, 5)            # 3 distance to edge
+_, sure_fg = cv2.threshold(dist, 0.5*dist.max(), 255, 0)         # 4 object centres
+unknown = cv2.subtract(sure_bg, np.uint8(sure_fg))               # 5 the boundary band
+n, markers = cv2.connectedComponents(np.uint8(sure_fg))          # 6 label centres
+markers += 1; markers[unknown == 255] = 0                        # 7 0 = decide here
+markers = cv2.watershed(img, markers)                            # 8 boundaries = -1
+img[markers == -1] = (0, 0, 255)                                 #   red in BGR</code></pre></div>
+    <div class="ex"><b>Example:</b> coins.jpg gives 24 coins. The ratio <code>0.5</code> is the key knob: too low merges touching coins, too high loses small ones.</div>
+    <div class="trap"><b>Trap:</b> <code>[255, 0, 0]</code> is <b>blue</b> in BGR (the manual calls it red). The count is <code>n − 1</code>, because label 0 is background.</div>
+  </article>
+
+  <article class="c" id="c5-8" data-k="kmeans k-means clustering colour quantization group pixels">
+    <h3><span class="n">5.8</span>K-Means clustering<span class="nb">nb 5.8</span></h3>
+    <p>Treat each pixel as a point (B, G, R). K-Means finds K centres that minimise the squared distance of pixels to their nearest centre, then paints each pixel with its centre's colour.</p>
+    <div class="codebox"><pre><code>Z = img.reshape(-1, 3).astype(np.float32)
+crit = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 10, 1.0)
+_, labels, centers = cv2.kmeans(Z, K, None, crit, 10, cv2.KMEANS_RANDOM_CENTERS)
+seg = np.uint8(centers)[labels.flatten()].reshape(img.shape)</code></pre></div>
+    <div class="trap"><b>Trap:</b> input must be float32 with one pixel per row. You must choose K yourself; justify it by comparing K = 2, 4 and 8.</div>
+  </article>
+
+  <details class="viva"><summary>Viva quick-fire: Lab 05</summary><dl>
+    <dt>Segmentation vs detection?</dt><dd>Segmentation is pixel-level; detection gives boxes.</dd>
+    <dt>When does global thresholding fail?</dt><dd>With uneven illumination, because no single T separates object and background everywhere.</dd>
+    <dt>Otsu's assumption?</dt><dd>A bimodal histogram (two classes).</dd>
+    <dt>Why is watershed needed for coins?</dt><dd>Touching coins merge into one blob after thresholding; markers plus flooding split them.</dd>
+    <dt>Deep-learning segmentation and active contours?</dt><dd>Theory only: U-Net / Mask R-CNN learn masks; snakes are curves that shrink onto object boundaries by minimising energy.</dd>
+  </dl></details>
+</section>
+
+<!-- ======================= LAB 06 ======================= -->
+<section class="lab" id="lab6">
+  <div class="lab-head"><span class="no">LAB 06</span><h2>Wavelets, Hough, SIFT</h2></div>
+  <p class="focus">Three tools: wavelets for signals at several scales, Hough for voting for lines and circles, and SIFT for matching the same object across images.</p>
+
+  <article class="c" id="c6-1" data-k="wavelet dwt cwt wpt pywt signal sensor anomaly spike denoise wavedec waverec dwt2 subband">
+    <h3><span class="n">6.1</span>Wavelets<span class="nb">nb 6.1</span></h3>
+    <p>A wavelet transform splits a signal into a slow <b>approximation</b> (trend) plus <b>detail</b> coefficients at several scales. Unlike Fourier, it also keeps <i>where</i> in time each event happens.</p>
+    <div class="tbl"><table><thead><tr><th>Type</th><th>What it gives</th><th>Use for</th></tr></thead><tbody>
+      <tr><td>CWT (<code>pywt.cwt</code>, Morlet)</td><td>scalogram: time × scale</td><td>time-frequency analysis</td></tr>
+      <tr><td>DWT (<code>wavedec</code> / <code>waverec</code>)</td><td>cA + cD at each level</td><td>denoising, anomaly detection, compression</td></tr>
+      <tr><td>WPT (<code>WaveletPacket</code>)</td><td>splits details too</td><td>finer sub-bands, ML features</td></tr>
+      <tr><td>2D DWT (<code>dwt2</code>)</td><td>LL, LH, HL, HH sub-bands</td><td>image compression, edges by direction</td></tr>
+    </tbody></table></div>
+    <div class="codebox"><pre><code>c = pywt.wavedec(sig, 'db4', level=4)
+thr = (np.median(np.abs(c[-1])) / 0.6745) * np.sqrt(2*np.log(len(sig)))
+c[1:] = [pywt.threshold(d, thr, 'soft') for d in c[1:]]
+clean = pywt.waverec(c, 'db4')[:len(sig)]
+anomalies = np.where(np.abs(sig - clean) &gt; 4 * (sig - clean).std())[0]</code></pre></div>
+    <div class="ex"><b>Example:</b> a noisy sine wave with spikes injected at 200, 520 and 800: the residual after denoising flags exactly those three indices.</div>
+  </article>
+
+  <article class="c" id="c6-2" data-k="hough lines houghlinesp rho theta lanes screen border straight voting">
+    <h3><span class="n">6.2</span>Hough lines<span class="nb">nb 6.2</span></h3>
+    <p>Every edge pixel <b>votes</b> for all lines that could pass through it. Lines with many votes are real. OpenCV represents a line as <code>(ρ, θ)</code> (distance and angle from the origin) instead of <code>y = mx + b</code>, because vertical lines have infinite slope.</p>
+    <div class="codebox"><pre><code>edges = cv2.Canny(blur, 50, 150)
+lines = cv2.HoughLinesP(edges, 1, np.pi/180, threshold=80, minLineLength=50, maxLineGap=10)
+for x1, y1, x2, y2 in lines.reshape(-1, 4): cv2.line(out, (x1,y1), (x2,y2), (0,0,255), 2)</code></pre></div>
+    <div class="tbl"><table><thead><tr><th>Param</th><th>Raise it →</th></tr></thead><tbody>
+      <tr><td><code>threshold</code></td><td>fewer, stronger lines</td></tr>
+      <tr><td><code>minLineLength</code></td><td>short segments dropped</td></tr>
+      <tr><td><code>maxLineGap</code></td><td>broken pieces joined into one line</td></tr>
+    </tbody></table></div>
+    <div class="ex"><b>Example:</b> for lanes, mask a triangular ROI at the bottom of the frame, then keep only lines with a slope above about 0.5. For screens, split lines into horizontal and vertical by angle.</div>
+    <div class="trap"><b>Trap:</b> the input must be an edge image (Canny), not gray. <code>HoughLines</code> (standard) returns infinite <code>(ρ, θ)</code> lines; <code>HoughLinesP</code> returns segment endpoints. Check for <code>None</code>.</div>
+  </article>
+
+  <article class="c" id="c6-3" data-k="hough circles houghcircles coins balls round count dp mindist param1 param2 radius">
+    <h3><span class="n">6.3</span>Hough circles<span class="nb">nb 6.3</span></h3>
+    <p>The same voting idea in (x, y, r) space. It takes a gray image (it runs its own Canny internally).</p>
+    <div class="codebox"><pre><code>c = cv2.HoughCircles(cv2.medianBlur(gray, 5), cv2.HOUGH_GRADIENT, dp=1.2, minDist=30,
+                     param1=100, param2=30, minRadius=15, maxRadius=60)</code></pre></div>
+    <div class="tbl"><table><thead><tr><th>Param</th><th>Meaning</th></tr></thead><tbody>
+      <tr><td><code>minDist</code></td><td>minimum distance between centres (≈ smallest radius × 2 for touching coins)</td></tr>
+      <tr><td><code>param1</code></td><td>upper Canny threshold</td></tr>
+      <tr><td><code>param2</code></td><td>vote threshold: <b>lower = more (false) circles</b>, higher = fewer</td></tr>
+      <tr><td><code>min/maxRadius</code></td><td>the most effective filter; set from the real object size</td></tr>
+    </tbody></table></div>
+    <div class="ex"><b>Example:</b> coins.jpg gives 24 circles, matching watershed's count.</div>
+  </article>
+
+  <article class="c" id="c6-4" data-k="sift keypoints descriptor matching ratio test bfmatcher knn ransac homography find object scale rotation invariant">
+    <h3><span class="n">6.4</span>SIFT matching + homography<span class="nb">nb 6.4</span></h3>
+    <p>SIFT finds keypoints that survive scaling and rotation: (1) scale-space extrema of Difference-of-Gaussians, (2) refine the keypoint location, (3) assign a dominant orientation, (4) build a 128-number descriptor (4×4 cells × 8 orientation bins). To match, compare descriptors by Euclidean distance.</p>
+    <div class="codebox"><pre><code>sift = cv2.SIFT_create()
+k1, d1 = sift.detectAndCompute(obj_gray, None); k2, d2 = sift.detectAndCompute(scene_gray, None)
+good = [m for m, n in cv2.BFMatcher(cv2.NORM_L2).knnMatch(d1, d2, k=2) if m.distance &lt; 0.75 * n.distance]
+src = np.float32([k1[m.queryIdx].pt for m in good]).reshape(-1, 1, 2)
+dst = np.float32([k2[m.trainIdx].pt for m in good]).reshape(-1, 1, 2)
+H, inliers = cv2.findHomography(src, dst, cv2.RANSAC, 5.0)
+box = cv2.perspectiveTransform(np.float32([[0,0],[w,0],[w,h],[0,h]]).reshape(-1,1,2), H)</code></pre></div>
+    <div class="ex"><b>Ratio test:</b> keep a match only if the best match is clearly better than the second-best (0.75). <b>RANSAC:</b> repeatedly fits H to random 4-match samples and keeps the H that most matches agree with, rejecting wrong matches. box_in_scene gives 80 good matches, 75 of them inliers.</div>
+    <div class="trap"><b>Trap:</b> fewer than 4 matches means <code>findHomography</code> fails. Check <code>len(good) &gt;= 10</code> before using H.</div>
+  </article>
+
+  <article class="c" id="c6-5" data-k="panorama stitch stitcher overlap warp">
+    <h3><span class="n">6.5</span>Panorama stitching<span class="nb">nb 6.5</span></h3>
+    <p>Compute H from right-image points to left-image points (6.4), warp the right image onto a wide canvas, then paste the left image on top.</p>
+    <div class="codebox"><pre><code>pano = cv2.warpPerspective(right, H, (wL + wR, hL)); pano[0:hL, 0:wL] = left
+status, pano = cv2.Stitcher_create().stitch([left, right])   # one-liner; status 0 = OK</code></pre></div>
+  </article>
+
+  <article class="c" id="c6-6" data-k="background subtraction mog2 motion moving objects security zone intrusion contours boundingrect">
+    <h3><span class="n">6.6</span>Motion: background subtraction + contours<span class="nb">nb 6.6</span></h3>
+    <p>MOG2 learns what the static background looks like. Each new frame's difference from it is the moving foreground. Clean that with morphology, find contours, and keep those with large enough area.</p>
+    <div class="codebox"><pre><code>bs = cv2.createBackgroundSubtractorMOG2(history=200, varThreshold=25)
+fg = bs.apply(frame)                                        # shadows = 127, so threshold at 200
+cnts, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+x, y, w, h = cv2.boundingRect(c)      # alarm if this box overlaps the restricted zone</code></pre></div>
+  </article>
+
+  <details class="viva"><summary>Viva quick-fire: Lab 06</summary><dl>
+    <dt>Wavelet vs Fourier?</dt><dd>Fourier gives frequencies only; wavelets give frequency <i>and</i> location (time).</dd>
+    <dt>Why does Hough use ρ, θ?</dt><dd><code>y = mx + b</code> cannot represent vertical lines (infinite m); ρ, θ is bounded.</dd>
+    <dt>What makes SIFT scale-invariant?</dt><dd>It detects keypoints across a scale-space (DoG pyramid) and normalises each descriptor to the keypoint's scale and orientation.</dd>
+    <dt>Descriptor length?</dt><dd>128 = 4×4 cells × 8 orientation bins.</dd>
+    <dt>Why RANSAC?</dt><dd>To reject outlier matches while fitting the homography.</dd>
+  </dl></details>
+</section>
+
+<!-- ======================= LAB 07 ======================= -->
+<section class="lab" id="lab7">
+  <div class="lab-head"><span class="no">LAB 07</span><h2>3D transforms, projection, calibration, SfM</h2></div>
+  <p class="focus">This lab extends Lab 03 into 3D. It covers how a 3D point lands on the image (the pinhole model), how to measure the camera (calibration), and how to rebuild 3D from photos (COLMAP).</p>
+
+  <article class="c" id="c7-1" data-k="3d rotation rx ry rz 4x4 homogeneous translation cube">
+    <h3><span class="n">7.1</span>3D transforms<span class="nb">nb 7.1</span></h3>
+    <p>3D rotation uses one matrix per axis. In 4×4 homogeneous form <code>[R t; 0 0 0 1]</code>, rotation and translation combine into one matrix, just like 3×3 in 2D.</p>
+    <div class="codebox"><pre><code>Rz = [[cos,-sin,0],[sin,cos,0],[0,0,1]]     # Rx, Ry: same pattern, the fixed axis keeps 1
+M = np.eye(4); M[:3,:3] = Rz @ Ry @ Rx; M[:3,3] = [tx, ty, tz]
+P_new = (M @ np.c_[P, np.ones(len(P))].T).T[:, :3]</code></pre></div>
+    <div class="trap"><b>Trap:</b> rotation order matters (<code>Rz@Ry@Rx ≠ Rx@Ry@Rz</code>), so state the order you use.</div>
+  </article>
+
+  <article class="c" id="c7-2" data-k="perspective projection pinhole camera intrinsic K extrinsic R t projectpoints focal">
+    <h3><span class="n">7.2</span>Perspective projection (pinhole)<span class="nb">nb 7.2</span></h3>
+    <p><code>s·[u, v, 1]ᵀ = K · [R | t] · [X, Y, Z, 1]ᵀ</code>. <b>Extrinsics</b> <code>[R|t]</code> move world points into the camera frame. <b>Intrinsics</b> <code>K = [[fx,0,cx],[0,fy,cy],[0,0,1]]</code> map them to pixels. Dividing by depth is why far objects look smaller.</p>
+    <div class="codebox"><pre><code>pts2d, _ = cv2.projectPoints(pts3d, rvec, tvec, K, dist)     # rvec: Rodrigues vector
+# by hand: Xc = R @ X + t ;  uv = K @ Xc ;  uv = uv[:2] / uv[2]</code></pre></div>
+  </article>
+
+  <article class="c" id="c7-3" data-k="camera calibration chessboard findchessboardcorners cornersubpix calibratecamera intrinsic distortion reprojection error">
+    <h3><span class="n">7.3</span>Camera calibration<span class="nb">nb 7.3</span></h3>
+    <p>Photograph a chessboard with known square size from 10–20 angles. The corner pixel positions plus their known 3D grid positions let OpenCV solve for K, the distortion coefficients <code>[k1 k2 p1 p2 k3]</code> (k = radial, p = tangential), and each view's R, t.</p>
+    <div class="codebox"><pre><code>objp = np.zeros((9*6, 3), np.float32); objp[:, :2] = np.mgrid[0:9, 0:6].T.reshape(-1, 2) * 25
+ok, corners = cv2.findChessboardCorners(gray, (9, 6))          # INNER corners (cols, rows)
+corners = cv2.cornerSubPix(gray, corners, (11,11), (-1,-1), crit)
+rms, K, dist, rvecs, tvecs = cv2.calibrateCamera(objpts, imgpts, gray.shape[::-1], None, None)</code></pre></div>
+    <div class="ex"><b>Quality check:</b> the RMS / mean reprojection error should be under about 0.5–1 px. The notebook recovers a known focal length of 700 as 698.</div>
+    <div class="trap"><b>Trap:</b> the pattern size is <b>inner</b> corners (a 10×7-square board is <code>(9, 6)</code>). The image size argument is <code>(w, h)</code>, hence <code>gray.shape[::-1]</code>.</div>
+  </article>
+
+  <article class="c" id="c7-4" data-k="undistort distortion barrel fisheye getoptimalnewcameramatrix remap initundistortrectifymap live">
+    <h3><span class="n">7.4</span>Undistortion<span class="nb">nb 7.3</span></h3>
+    <p>With K and the distortion coefficients, remove lens bending so straight lines look straight again.</p>
+    <div class="codebox"><pre><code>newK, roi = cv2.getOptimalNewCameraMatrix(K, dist, (w, h), alpha=0)   # 0 = crop black edges, 1 = keep all
+und = cv2.undistort(img, K, dist, None, newK)
+map1, map2 = cv2.initUndistortRectifyMap(K, dist, None, newK, (w, h), cv2.CV_16SC2)  # video:
+frame = cv2.remap(frame, map1, map2, cv2.INTER_LINEAR)                  # compute the maps once</code></pre></div>
+  </article>
+
+  <article class="c" id="c7-5" data-k="colmap structure from motion sfm point cloud mesh 3d reconstruction essential matrix triangulate recoverpose">
+    <h3><span class="n">7.5</span>COLMAP / Structure-from-Motion<span class="nb">nb 7.5</span></h3>
+    <p>Pipeline: features → matching → camera poses → triangulation → sparse point cloud → dense cloud → mesh. With two views in OpenCV: SIFT matches → <code>findEssentialMat</code> → <code>recoverPose</code> (R, t) → <code>triangulatePoints</code>.</p>
+    <div class="codebox"><pre><code>E, m = cv2.findEssentialMat(p1, p2, K, cv2.RANSAC, 0.999, 1.0)
+_, R, t, m = cv2.recoverPose(E, p1, p2, K, mask=m)
+X = cv2.triangulatePoints(K @ np.hstack([np.eye(3), np.zeros((3,1))]), K @ np.hstack([R, t]), p1.T, p2.T)
+X = (X[:3] / X[3]).T                       # scale is arbitrary (unknown baseline)
+# COLMAP: colmap automatic_reconstructor --workspace_path ws --image_path imgs</code></pre></div>
+    <div class="trap"><b>Trap:</b> two-view reconstruction is only known up to scale. A bad guess for K ruins <code>recoverPose</code>: a focal guess of 0.9·w gave 2 points, while 1.2·max(h, w) gave 880.</div>
+  </article>
+
+  <details class="viva"><summary>Viva quick-fire: Lab 07</summary><dl>
+    <dt>Intrinsic vs extrinsic?</dt><dd>Intrinsic (K): focal length and principal point, a property of the camera. Extrinsic (R, t): where the camera is in the world.</dd>
+    <dt>Radial vs tangential distortion?</dt><dd>Radial (k1, k2, k3): barrel or pincushion bending from the lens shape. Tangential (p1, p2): the lens is not parallel to the sensor.</dd>
+    <dt>Why a chessboard?</dt><dd>Corners are easy to detect precisely, and their 3D positions are known (a flat grid).</dd>
+    <dt>Homography vs essential matrix?</dt><dd>H maps a plane between views; E relates two calibrated views of a general 3D scene.</dd>
+  </dl></details>
+</section>
+
+<!-- ======================= LAB 08 ======================= -->
+<section class="lab" id="lab8">
+  <div class="lab-head"><span class="no">LAB 08</span><h2>Two-stage detection: R-CNN family</h2></div>
+  <p class="focus">Detection = box + class + score for every object. Know the R-CNN → Fast → Faster story, and be able to code IoU, NMS and evaluation from scratch.</p>
+
+  <article class="c" id="c8-1" data-k="iou intersection over union overlap box">
+    <h3><span class="n">8.1</span>IoU: Intersection over Union<span class="nb">nb 8.1</span></h3>
+    <p><code>IoU = area(A ∩ B) / area(A ∪ B)</code>, from 0 (no overlap) to 1 (identical). A detection usually counts as correct when IoU ≥ 0.5 and the class matches.</p>
+    <div class="codebox"><pre><code>ix1, iy1 = max(a[0], b[0]), max(a[1], b[1]); ix2, iy2 = min(a[2], b[2]), min(a[3], b[3])
+inter = max(0, ix2-ix1) * max(0, iy2-iy1)
+iou = inter / (areaA + areaB - inter)</code></pre></div>
+  </article>
+
+  <article class="c" id="c8-2" data-k="nms non maximum suppression duplicate boxes nmsboxes">
+    <h3><span class="n">8.2</span>NMS: Non-Maximum Suppression<span class="nb">nb 8.2</span></h3>
+    <p>Detectors output many overlapping boxes per object. Sort by score, keep the best, delete the others that overlap it with IoU above a threshold, and repeat.</p>
+    <div class="codebox"><pre><code>keep = cv2.dnn.NMSBoxes(boxes_xywh, scores, score_threshold=0.5, nms_threshold=0.5)
+# or torchvision.ops.nms(boxes_xyxy_tensor, scores_tensor, 0.5)</code></pre></div>
+    <div class="trap"><b>Trap:</b> <code>cv2.dnn.NMSBoxes</code> takes <b>(x, y, w, h)</b>, while most detectors give (x1, y1, x2, y2). A lower NMS threshold deletes more boxes.</div>
+  </article>
+
+  <article class="c" id="c8-3" data-k="rcnn r-cnn region proposals selective search svm bounding box regression warp">
+    <h3><span class="n">8.3</span>R-CNN<span class="nb">nb 8.3</span></h3>
+    <p>(1) <b>Selective Search</b> proposes about 2000 candidate boxes by merging similar superpixels. (2) Each box is <b>warped</b> to a fixed size (224×224) and passed through a CNN to get features. (3) An <b>SVM</b> per class scores it (or calls it background). (4) A <b>box regressor</b> nudges the box. (5) NMS removes duplicates.</p>
+    <div class="x" style="padding:7px 10px;border-radius:6px;background:var(--warn-soft);font-size:13.5px"><b style="color:var(--warn)">Problem:</b> a CNN pass for every proposal (about 40–50 s per image), and three separately trained models.</div>
+    <div class="codebox"><pre><code>ss = cv2.ximgproc.segmentation.createSelectiveSearchSegmentation()   # pip install opencv-contrib-python
+ss.setBaseImage(img); ss.switchToSelectiveSearchFast(); rects = ss.process()   # (x, y, w, h)</code></pre></div>
+  </article>
+
+  <article class="c" id="c8-4" data-k="fast rcnn roi pooling feature map faster rpn region proposal network anchors">
+    <h3><span class="n">8.4</span>Fast R-CNN and Faster R-CNN</h3>
+    <p><b>Fast R-CNN:</b> run the CNN <b>once</b> on the whole image. Cut each proposal out of the <b>feature map</b> with <b>RoI pooling</b> (a fixed-size grid such as 7×7), then FC layers output the class (softmax) and the box. Selective Search is still slow.</p>
+    <p><b>Faster R-CNN:</b> replaces Selective Search with a <b>Region Proposal Network</b> on the same feature map. At each location it scores <b>anchors</b> (3 scales × 3 aspect ratios = 9 boxes) for objectness and refines them. The whole thing is one network trained end to end.</p>
+    <div class="tbl"><table><thead><tr><th></th><th>Proposals</th><th>CNN passes</th><th>≈ time / image</th></tr></thead><tbody>
+      <tr><td>R-CNN</td><td>Selective Search</td><td>one per proposal (~2000)</td><td>40–50 s</td></tr>
+      <tr><td>Fast R-CNN</td><td>Selective Search</td><td>1 + RoI pooling</td><td>~2 s</td></tr>
+      <tr><td>Faster R-CNN</td><td>RPN (learned)</td><td>1, shared</td><td>~0.2 s</td></tr>
+    </tbody></table></div>
+  </article>
+
+  <article class="c" id="c8-5" data-k="dataset annotations csv pandas ground truth draw boxes annotate txt keras frcnn bccd">
+    <h3><span class="n">8.5</span>Working with annotations<span class="nb">nb 8.5</span></h3>
+    <p>The annotation CSV has <b>one row per object</b>: <code>image_names, xmin, ymin, xmax, ymax, class_name</code>. Explore it with pandas, draw ground truth to check it, and convert it to the keras-frcnn text format.</p>
+    <div class="codebox"><pre><code>ann = pd.read_csv('train.csv'); ann.class_name.value_counts(); ann.image_names.nunique()
+cv2.rectangle(im, (r.xmin, r.ymin), (r.xmax, r.ymax), (0,255,0), 2)
+line = f'{path},{x1},{y1},{x2},{y2},{cls}'            # annotate.txt format</code></pre></div>
+    <div class="trap"><b>Trap:</b> the manual calls (xmin, ymin) the bottom-left corner, but in pixel coordinates it is the <b>top-left</b>. For class imbalance, report <code>value_counts()</code> and use class weights.</div>
+  </article>
+
+  <article class="c" id="c8-6" data-k="evaluation precision recall f1 tp fp fn map">
+    <h3><span class="n">8.6</span>Evaluation<span class="nb">nb 8.6</span></h3>
+    <p>Match each prediction to an unused ground-truth box of the same class with IoU ≥ 0.5: that is a TP. Unmatched predictions are FP and missed ground truths are FN. <code>Precision = TP/(TP+FP)</code>, <code>Recall = TP/(TP+FN)</code>, <code>F1 = 2PR/(P+R)</code>. mAP averages precision over recall levels and classes.</p>
+    <div class="ex"><b>Tuning:</b> a higher score threshold raises precision and lowers recall; a lower threshold does the opposite.</div>
+  </article>
+
+  <article class="c" id="c8-7" data-k="pretrained faster rcnn torchvision coco inference">
+    <h3><span class="n">8.7</span>Pretrained Faster R-CNN (torchvision)<span class="nb">nb 8.7</span></h3>
+    <div class="codebox"><pre><code>w = FasterRCNN_ResNet50_FPN_Weights.DEFAULT
+model = fasterrcnn_resnet50_fpn(weights=w).eval()
+x = torch.from_numpy(cv2.cvtColor(img, cv2.COLOR_BGR2RGB)).permute(2,0,1).float()/255
+out = model([x])[0]          # dict: boxes (x1,y1,x2,y2), labels, scores
+name = w.meta['categories'][label]</code></pre></div>
+    <div class="trap"><b>Trap:</b> torchvision wants RGB, CHW layout and values 0–1, while OpenCV gives BGR, HWC and 0–255.</div>
+  </article>
+
+  <details class="viva"><summary>Viva quick-fire: Lab 08</summary><dl>
+    <dt>Why is R-CNN slow?</dt><dd>It runs the CNN about 2000 times per image (once per proposal).</dd>
+    <dt>What does RoI pooling do?</dt><dd>Turns any-sized region of the feature map into a fixed-size grid so FC layers can process it.</dd>
+    <dt>What replaced Selective Search?</dt><dd>The RPN in Faster R-CNN, with anchors on the shared feature map.</dd>
+    <dt>Two-stage vs one-stage?</dt><dd>Two-stage: propose, then classify (more accurate, slower). One-stage (YOLO/SSD): predict boxes directly (faster).</dd>
+  </dl></details>
+</section>
+
+<!-- ======================= LAB 09 ======================= -->
+<section class="lab" id="lab9">
+  <div class="lab-head"><span class="no">LAB 09</span><h2>YOLO, SSD, RetinaNet, pose</h2></div>
+  <p class="focus">One-stage detectors predict boxes and classes in a single forward pass, so they run in real time. The exam is mostly running ultralytics correctly and explaining trade-offs.</p>
+
+  <article class="c" id="c9-1" data-k="yolo one stage grid versions you only look once">
+    <h3><span class="n">9.1</span>How YOLO works</h3>
+    <p>YOLO ("You Only Look Once") divides the image into a grid. Each cell predicts boxes, an objectness confidence and class probabilities, all in one network pass. NMS then removes duplicates. Newer versions (v3: multi-scale; v5/v8: anchor-free heads, ultralytics) are faster and more accurate. <code>n/s/m/l/x</code> = nano to extra-large: bigger is more accurate and slower.</p>
+  </article>
+
+  <article class="c" id="c9-2" data-k="ultralytics yolo predict conf iou classes imgsz results boxes xyxy cls names plot count">
+    <h3><span class="n">9.2</span>ultralytics API<span class="nb">nb 9.2</span></h3>
+    <div class="codebox"><pre><code>from ultralytics import YOLO
+model = YOLO('yolov8n.pt')                               # local file, no internet needed
+r = model(img, conf=0.25, iou=0.45, imgsz=640, classes=[0], verbose=False)[0]
+r.boxes.xyxy, r.boxes.cls, r.boxes.conf, r.names          # boxes, class ids, scores, id-&gt;name
+annotated = r.plot()                                       # BGR image with everything drawn
+n_objects = len(r.boxes); speed_ms = r.speed</code></pre></div>
+    <div class="tbl"><table><thead><tr><th>Param</th><th>Effect</th></tr></thead><tbody>
+      <tr><td><code>conf</code></td><td>min score. Higher = fewer false boxes; lower = fewer misses</td></tr>
+      <tr><td><code>iou</code></td><td>NMS overlap threshold</td></tr>
+      <tr><td><code>classes</code></td><td>keep only these ids (0 person, 2 car, 63 laptop)</td></tr>
+      <tr><td><code>imgsz</code></td><td>bigger (1280) helps small objects, but is slower</td></tr>
+    </tbody></table></div>
+    <div class="trap"><b>Trap:</b> <code>model(img)</code> returns a <b>list</b> (one result per image), hence the <code>[0]</code>. Values are tensors, so use <code>int()</code>/<code>float()</code> before drawing.</div>
+  </article>
+
+  <article class="c" id="c9-3" data-k="draw boxes manual loop webcam live video classnames">
+    <h3><span class="n">9.3</span>Draw yourself + webcam loop<span class="nb">nb 9.3</span></h3>
+    <div class="codebox"><pre><code>for box in r.boxes:
+    x1, y1, x2, y2 = map(int, box.xyxy[0]); conf = round(float(box.conf[0]), 2); cls = int(box.cls[0])
+    cv2.rectangle(img, (x1, y1), (x2, y2), (255, 0, 255), 3)
+    cv2.putText(img, f'{r.names[cls]} {conf}', (x1, y1 - 5), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255,0,0), 2)
+# webcam: same loop as 2.8 with cap = cv2.VideoCapture(0); res = model(frame)[0]</code></pre></div>
+  </article>
+
+  <article class="c" id="c9-4" data-k="ssd retinanet compare benchmark speed fps size parameters confidence focal loss fpn">
+    <h3><span class="n">9.4</span>SSD, RetinaNet and benchmarking<span class="nb">nb 9.4</span></h3>
+    <p><b>SSD</b> (Single Shot Detector): a VGG backbone, predicting from several feature-map scales with default boxes, on 300×300 input. <b>RetinaNet</b>: ResNet + FPN (Feature Pyramid Network) for multi-scale features, plus <b>focal loss</b> <code>FL = −α(1−p)^γ·log(p)</code>, which down-weights the huge number of easy background boxes so training focuses on hard ones. That fixes foreground/background imbalance and helps small objects.</p>
+    <div class="tbl"><table><thead><tr><th>Model (CPU, messi5.jpg)</th><th>Params</th><th>Time</th><th>Pick for</th></tr></thead><tbody>
+      <tr><td>YOLOv8n</td><td>3.2 M</td><td>~95 ms</td><td>real-time, edge devices</td></tr>
+      <tr><td>SSD300-VGG16</td><td>35.6 M</td><td>~740 ms</td><td>a simple one-stage baseline</td></tr>
+      <tr><td>RetinaNet-R50-FPN</td><td>34 M</td><td>~5 s</td><td>accuracy, small objects, imbalance</td></tr>
+    </tbody></table></div>
+    <div class="ex"><b>Benchmark recipe:</b> warm up once, time with <code>time.perf_counter()</code>, report ms, FPS = 1000/ms, parameter count, number of detections and mean confidence in a pandas table, plus a bar chart.</div>
+  </article>
+
+  <article class="c" id="c9-5" data-k="zero shot one shot few shot siamese prototype yolo world unseen class">
+    <h3><span class="n">9.5</span>Zero-, one- and few-shot learning</h3>
+    <div class="tbl"><table><thead><tr><th></th><th>Examples per class</th><th>How</th></tr></thead><tbody>
+      <tr><td>Zero-shot</td><td>0</td><td>semantic description, e.g. text prompts (YOLO-World <code>set_classes([...])</code>)</td></tr>
+      <tr><td>One-shot</td><td>1</td><td>Siamese network + contrastive loss: "are these two the same?" (face verification)</td></tr>
+      <tr><td>Few-shot</td><td>2–50</td><td>prototype = mean feature per class; classify by nearest prototype (cosine)</td></tr>
+    </tbody></table></div>
+    <div class="trap"><b>Trap (manual code):</b> <code>predict(..., names=[...])</code> fails in current ultralytics, and <code>classes=[...]</code> only filters <i>known</i> classes. That is not zero-shot.</div>
+  </article>
+
+  <article class="c" id="c9-6" data-k="pose estimation keypoints skeleton joint angle elbow yolov8 pose coco 17">
+    <h3><span class="n">9.6</span>Pose estimation<span class="nb">nb 9.6</span></h3>
+    <p>Predicts body <b>keypoints</b> per person. YOLOv8-pose gives 17 COCO keypoints (0 nose, 5/6 shoulders, 7/8 elbows, 9/10 wrists, 11/12 hips, 13/14 knees, 15/16 ankles). A joint angle is the angle between two limb vectors.</p>
+    <div class="codebox"><pre><code>r = YOLO('yolov8n-pose.pt')(img, verbose=False)[0]
+kp = r.keypoints.xy.cpu().numpy()            # (people, 17, 2)
+ba, bc = a - b, c - b                        # angle at joint b (e.g. elbow: a=shoulder, c=wrist)
+angle = np.degrees(np.arccos(np.dot(ba, bc) / (np.linalg.norm(ba) * np.linalg.norm(bc))))</code></pre></div>
+    <div class="ex"><b>Example:</b> a straight arm is about 170–180°, and a right angle is 90°. Use it for posture checks ("arm raised", "squat depth").</div>
+  </article>
+
+  <details class="viva"><summary>Viva quick-fire: Lab 09</summary><dl>
+    <dt>Why is YOLO fast?</dt><dd>One forward pass predicts every box; there is no separate proposal stage.</dd>
+    <dt>What problem does focal loss solve?</dt><dd>Extreme imbalance: thousands of easy background boxes per object. It down-weights them.</dd>
+    <dt>What is FPN?</dt><dd>A Feature Pyramid Network: combines deep (semantic) and shallow (detailed) feature maps to detect objects at all sizes.</dd>
+    <dt>conf vs iou in YOLO?</dt><dd><code>conf</code> filters by score; <code>iou</code> is the NMS overlap threshold.</dd>
+    <dt>Pose keypoints in COCO?</dt><dd>17 per person.</dd>
+  </dl></details>
+</section>
+
+<section class="lab" id="traps">
+  <div class="lab-head"><h2>Traps that cost marks</h2></div>
+  <div class="tbl"><table><thead><tr><th>Symptom</th><th>Cause → fix</th></tr></thead><tbody>
+    <tr><td><code>'NoneType' object has no attribute 'shape'</code></td><td>wrong path; imread returns None → check the path, <code>assert img is not None</code></td></tr>
+    <tr><td>colours look blue in the plot</td><td>BGR shown as RGB → <code>cvtColor(BGR2RGB)</code></td></tr>
+    <tr><td>image looks transposed or wrong size</td><td>(h, w) vs (w, h) → <code>resize</code>/<code>warp</code> sizes are (w, h)</td></tr>
+    <tr><td>"ksize.width % 2 == 1" assertion</td><td>even kernel → use an odd size</td></tr>
+    <tr><td>imshow: "dtype object"</td><td>you kept the threshold tuple → <code>_, mask = cv2.threshold(...)</code></td></tr>
+    <tr><td>weird dark spots after arithmetic</td><td>uint8 wrap-around → <code>cv2.add</code>, or float + clip</td></tr>
+    <tr><td>Sobel misses half the edges</td><td>negative values cut by uint8 → <code>CV_64F</code> + <code>convertScaleAbs</code></td></tr>
+    <tr><td>Sizes of input arguments do not match</td><td>images differ in size or channels → resize; gray→BGR</td></tr>
+    <tr><td>contours/watershed find the background</td><td>object is black → <code>THRESH_BINARY_INV</code></td></tr>
+    <tr><td>red object only half detected</td><td>hue wraps → two <code>inRange</code> ranges</td></tr>
+    <tr><td><code>getPerspectiveTransform</code> error</td><td>points not float32, or not exactly 4</td></tr>
+    <tr><td>output video is 0 KB</td><td>frame size ≠ writer size, or <code>release()</code> missing</td></tr>
+    <tr><td>Jupyter freezes on <code>cv2.imshow</code></td><td>no <code>waitKey</code>/<code>destroyAllWindows</code> → use matplotlib unless a live window is asked for</td></tr>
+    <tr><td>Hough loop unpack error</td><td>OpenCV version shape differences → <code>lines.reshape(-1, 4)</code>, <code>circles.reshape(-1, 3)</code></td></tr>
+  </tbody></table></div>
+  <p class="empty" id="noresults">No concept matches that search. Try a shorter word like "edge", "threshold" or "video".</p>
+</section>
+
+</main>
+<footer><div class="wrap">Built from the Lab 01–09 manuals, task sheets and solved notebooks. Code for every card: <code>CV_Lab_Final_Code.ipynb</code>.</div></footer>
+
+<script>
+(function(){
+  // tiny Python highlighter: comments, strings, keywords
+  var KW = /\b(def|return|for|in|if|else|elif|while|import|from|as|with|not|and|or|None|True|False|lambda|break|print)\b/g;
+  document.querySelectorAll('pre code').forEach(function(el){
+    var out = el.innerHTML.split('\n').map(function(line){
+      var ci = -1, q = null;
+      for (var i = 0; i < line.length; i++){
+        var ch = line[i];
+        if (q){ if (ch === q) q = null; }
+        else if (ch === "'" || ch === '"') q = ch;
+        else if (ch === '#'){ ci = i; break; }
+      }
+      var code = ci >= 0 ? line.slice(0, ci) : line, cm = ci >= 0 ? line.slice(ci) : '';
+      code = code.replace(/('[^']*'|"[^"]*")|\b(def|return|for|in|if|else|elif|while|import|from|as|with|not|and|or|None|True|False|lambda|break|print)\b/g,
+        function(m, s, k){ return s ? '<span class="tok-s">' + s + '</span>' : '<span class="tok-k">' + k + '</span>'; });
+      return code + (cm ? '<span class="tok-c">' + cm + '</span>' : '');
+    }).join('\n');
+    el.innerHTML = out;
+    // copy button
+    var box = el.closest('.codebox'); if (!box) return;
+    var btn = document.createElement('button'); btn.className = 'copy'; btn.type = 'button'; btn.textContent = 'copy';
+    btn.addEventListener('click', function(){
+      var txt = el.textContent;
+      var done = function(){ btn.textContent = 'copied'; setTimeout(function(){ btn.textContent = 'copy'; }, 1200); };
+      try { navigator.clipboard.writeText(txt).then(done, function(){ selectText(el); }); } catch(e){ selectText(el); }
+    });
+    box.appendChild(btn);
+  });
+  function selectText(el){ var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+
+  // search
+  var q = document.getElementById('q');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('article.c'));
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#finder tbody tr'));
+  var labs = Array.prototype.slice.call(document.querySelectorAll('section.lab'));
+  var vivas = Array.prototype.slice.call(document.querySelectorAll('details.viva'));
+  q.addEventListener('input', function(){
+    var terms = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    var match = function(text){ return terms.every(function(t){ return text.indexOf(t) >= 0; }); };
+    var any = false;
+    cards.forEach(function(c){
+      var ok = !terms.length || match((c.dataset.k + ' ' + c.textContent).toLowerCase());
+      c.classList.toggle('hidden-by-search', !ok); if (ok) any = true;
+    });
+    rows.forEach(function(r){ r.classList.toggle('hidden-by-search', terms.length && !match(r.textContent.toLowerCase())); });
+    vivas.forEach(function(v){ v.classList.toggle('hidden-by-search', terms.length > 0); });
+    labs.forEach(function(s){
+      if (s.id === 'finder-sec' || s.id === 'traps') return;
+      var vis = s.querySelectorAll('article.c:not(.hidden-by-search)').length;
+      s.classList.toggle('hidden-by-search', terms.length && !vis);
+    });
+    document.getElementById('noresults').style.display = (terms.length && !any) ? 'block' : 'none';
+  });
+})();
+</script>
